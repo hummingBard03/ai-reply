@@ -67,7 +67,8 @@ npm install
 
 # 環境変数を設定
 cp .env.example .env
-# .env を編集して VITE_ANTHROPIC_API_KEY を設定
+# .env を編集して ANTHROPIC_API_KEY を設定（ローカル開発用。
+# `vercel dev` を使うと Vercel の環境変数がそのまま読める）
 
 # 開発サーバー起動
 npm run dev
@@ -75,19 +76,33 @@ npm run dev
 
 `http://localhost:5173` を開く。
 
+## デプロイ（Vercel・無料枠）
+
+1. Vercel でこのリポジトリを Import（Framework は Vite を自動検出）
+2. Environment Variables に `ANTHROPIC_API_KEY` を設定
+3. Deploy
+
+フロントは静的配信、Claude API 呼び出しは `api/messages.ts`（Serverless Function）が
+サーバー側でキーを付けて中継する。ブラウザにキーは出ない。
+
+ローカルでプロキシ経由の動作確認をする場合は `npx vercel dev` を使う
+（`npm run dev` だと `/api/messages` が存在せずエラーになる）。
+
 ## 環境変数
 
 | 変数名 | 説明 |
 |--------|------|
-| `VITE_ANTHROPIC_API_KEY` | Anthropic API キー |
+| `ANTHROPIC_API_KEY` | Anthropic API キー（サーバー側のみ。`VITE_` を付けないこと） |
 
 ## 技術スタック
 
 - React 18 + TypeScript
 - Vite
 - Tailwind CSS
-- Anthropic Claude API (`claude-sonnet-4-6`)
+- Anthropic Claude API (`claude-sonnet-4-6`) — `api/messages.ts` のプロキシ経由
 
 ## 注意事項
 
-ブラウザから直接 Claude API を呼び出しています。本番公開する場合は APIキーが露出しないよう、サーバーサイドのプロキシ経由に変更してください。
+APIキーはサーバー側（Vercel の環境変数）にだけ置くこと。`VITE_ANTHROPIC_API_KEY` のような
+`VITE_` 付き変数はビルド後のJSに埋め込まれ、公開すると誰でもキーを抜いて使い放題になる。
+公開URLを人に教える場合、API利用料は自分の Anthropic アカウントに請求される。

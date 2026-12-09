@@ -6,8 +6,8 @@ X（旧Twitter）風UIで、投稿に対してAIキャラクターがクソリ�
 
 - React 18 + TypeScript + Vite
 - Tailwind CSS
-- Anthropic Claude API（`claude-sonnet-4-6`）、ブラウザから直接呼び出し
-- 環境変数: `VITE_ANTHROPIC_API_KEY`（`.env` に設定）
+- Anthropic Claude API（`claude-sonnet-4-6`）、`api/messages.ts` のプロキシ経由で呼び出し
+- 環境変数: `ANTHROPIC_API_KEY`（サーバー側のみ。Vercel の環境変数に設定）
 
 ## ファイル構成
 
